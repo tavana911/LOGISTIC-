@@ -1,13 +1,9 @@
-declare global {
-  interface Window {
-    supabase: any;
-  }
-}
+import { createClient } from "@supabase/supabase-js";
 
 // 1. THE CONNECTION (Put this at the top of your file)
 export const supabaseUrl = "https://irkglfbrmiuydjmzgjuv.supabase.co";
 export const supabaseKey = "sb_publishable_QUI7elFmVBaHTmw-kAgtVw_7aJKpxq0";
-export const paupemage = window.supabase?.createClient(supabaseUrl, supabaseKey);
+export const paupemage = createClient(supabaseUrl, supabaseKey);
 
 // 2. THE FUNCTION TO ADD A LOG (Example for your drivers)
 export async function addLogEntry(
